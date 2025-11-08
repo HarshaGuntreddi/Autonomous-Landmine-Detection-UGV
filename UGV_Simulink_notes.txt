@@ -1,0 +1,17 @@
+simulink controller sketch
+
+- plant:
+  - diff drive ugv, states x/y/theta/v
+- controllers:
+  - inner velocity loop (left/right wheel)
+  - outer heading loop to track path points
+- safety radius:
+  - if upcoming waypoint inside banned disc, switch to avoidance behavior
+- confirm-dwell:
+  - block that monitors mine_score stream
+  - when crossing threshold, holds robot, triggers repeated scans
+- codegen:
+  - simulink coder → c for wheel_cmd computation
+  - integrate into nav_state_machine / ugv_main on target
+
+this file lives here so repo shows matlab/simulink in the toolchain
